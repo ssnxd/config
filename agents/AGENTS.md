@@ -28,6 +28,29 @@
 - Read panes only. Rex: `rex capture -b <block> --unwrap --trim`. Tmux: `tmux capture-pane -p -J -S -200` (`-J` joins wrapped lines).
 - Stop the servers, browsers, panes and tabs you start before you report. Never stop another session's.
 
+## Browser control
+Two browsers. terminal-browser is only for showing pages in the chat. dia-cdp does everything else.
+
+**terminal-browser** (load the `terminal-browser` skill; open with `--split right` beside the chat). Use it for:
+- Showing artifacts: quick artifacts, and claude.ai artifact links (it is signed in to claude.ai).
+- Explainers: when an answer would be a long chat message, or visuals explain it better (codebase architecture, data flow, request lifecycles, comparisons), write a local HTML page to the scratchpad and open it. Do not publish it as an artifact unless asked.
+
+Use terminal-browser only for these two. Its viewport is small, so do not use it for localhost, testing, verification, PR reviews or anything else.
+
+**dia-cdp** (load the `dia-cdp` skill first). Use it for all other browser work:
+- localhost checks, testing and verification: end-to-end runs, local and deployed tests, verifying a fix, PR reviews, debugging, screenshots and recordings for PRs.
+- Generated HTML reports and docs pages.
+- Anything behind a login other than claude.ai: Miivo tools, client admin (Shopify), mail, Slack or Google web apps, and anything that needs a specific Dia profile.
+
+terminal-browser rules:
+- Run `terminal-browser action done` after your last action.
+- All terminal-browser panes share one process. Closing a pane can close other browsers too. Never run `shutdown` or `clear-browsing-data` (it signs out claude.ai). When several browsers are open, pass `--browser <key>` from `terminal-browser ls`.
+- Close only the panes you opened (`rex block close <pane>`), and check `terminal-browser ls` before you report.
+
+General:
+- Do not call `Target.createTarget` yourself and do not open new browser windows.
+- Use the Claude in Chrome extension only when neither tool works, and say so.
+
 ## Workspace
 - Client work, tasks and the Obsidian setup are described in `~/clients/CLAUDE.md`.
 - Personal projects live in `~/code/ssnxd/`. Dotfiles live in `~/config`.
@@ -37,6 +60,7 @@
 - Do not patch speculatively. Find the cause with evidence first, and research the problem domain before changing code.
 - Give the estimated cost before starting an expensive run, such as heavy API use or a large agent fan-out.
 - Work through the full task list. Do not stop between independent items to check in.
+- Give subagents that search, fetch or do mechanical work `model: sonnet`. Let a subagent inherit the session model only when the work needs judgment, such as review or design.
 - Estimate effort and timelines for AI execution, not human execution. Work that would take a human team weeks takes hours or days here. Never write plans in human-team units ("this week", "next sprint", "Effort M"); sequence by dependency and say what can start now.
 
 ## Artifacts

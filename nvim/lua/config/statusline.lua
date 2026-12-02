@@ -9,6 +9,7 @@ local BRANCH = "\238\130\160" -- U+E0A0
 
 local c = {
 	text = "#cdd6f4",
+	base = "#1e1e2e",
 	overlay0 = "#6c7086",
 	overlay1 = "#7f849c",
 	surface0 = "#313244",
@@ -61,34 +62,34 @@ local modes = {
 
 local function set_highlights()
 	local hl = vim.api.nvim_set_hl
-	hl(0, "StatusLine", { fg = c.text, bg = "NONE" })
-	hl(0, "StatusLineNC", { fg = c.overlay1, bg = "NONE" })
-	hl(0, "TabLineFill", { bg = "NONE" })
+	hl(0, "StatusLine", { fg = c.text, bg = c.base })
+	hl(0, "StatusLineNC", { fg = c.overlay1, bg = c.base })
+	hl(0, "TabLineFill", { bg = c.base })
 
 	-- Solid pill: dark text on the accent, like the tmux session pill.
 	hl(0, "BarAccent", { fg = c.crust, bg = accent, bold = true })
-	hl(0, "BarAccentCap", { fg = accent, bg = "NONE" })
+	hl(0, "BarAccentCap", { fg = accent, bg = c.base })
 	hl(0, "BarAccentSep", { fg = c.surface2, bg = accent })
 	-- Soft pill: accent text on surface0, like another tmux session.
 	hl(0, "BarSoft", { fg = accent, bg = c.surface0 })
-	hl(0, "BarSoftCap", { fg = c.surface0, bg = "NONE" })
+	hl(0, "BarSoftCap", { fg = c.surface0, bg = c.base })
 
-	hl(0, "BarTabCurrent", { fg = c.text, bg = "NONE", sp = accent, underline = true })
-	hl(0, "BarText", { fg = c.text, bg = "NONE" })
-	hl(0, "BarMuted", { fg = c.overlay1, bg = "NONE" })
-	hl(0, "BarDot", { fg = c.peach, bg = "NONE" })
-	hl(0, "BarAdd", { fg = c.green, bg = "NONE" })
-	hl(0, "BarChange", { fg = c.yellow, bg = "NONE" })
-	hl(0, "BarDelete", { fg = c.red, bg = "NONE" })
-	hl(0, "BarError", { fg = c.red, bg = "NONE" })
-	hl(0, "BarWarn", { fg = c.yellow, bg = "NONE" })
-	hl(0, "BarInfo", { fg = c.sky, bg = "NONE" })
-	hl(0, "BarHint", { fg = c.teal, bg = "NONE" })
+	hl(0, "BarTabCurrent", { fg = c.text, bg = c.base, sp = accent, underline = true })
+	hl(0, "BarText", { fg = c.text, bg = c.base })
+	hl(0, "BarMuted", { fg = c.overlay1, bg = c.base })
+	hl(0, "BarDot", { fg = c.peach, bg = c.base })
+	hl(0, "BarAdd", { fg = c.green, bg = c.base })
+	hl(0, "BarChange", { fg = c.yellow, bg = c.base })
+	hl(0, "BarDelete", { fg = c.red, bg = c.base })
+	hl(0, "BarError", { fg = c.red, bg = c.base })
+	hl(0, "BarWarn", { fg = c.yellow, bg = c.base })
+	hl(0, "BarInfo", { fg = c.sky, bg = c.base })
+	hl(0, "BarHint", { fg = c.teal, bg = c.base })
 
 	for _, mode in pairs(modes) do
 		local name = "BarMode" .. mode[2]:sub(2)
 		hl(0, name, { fg = c.crust, bg = mode[2], bold = true })
-		hl(0, name .. "Cap", { fg = mode[2], bg = "NONE" })
+		hl(0, name .. "Cap", { fg = mode[2], bg = c.base })
 	end
 end
 

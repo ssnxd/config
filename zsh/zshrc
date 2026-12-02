@@ -10,7 +10,7 @@ export PATH="$PATH:$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools"
 # PATH
 export LOCAL_BIN="$HOME/.local/bin"
 export BUN_INSTALL="$HOME/.bun"
-export PATH="$LOCAL_BIN:$HOME/go/bin:$BUN_INSTALL/bin:$HOME/code/config/scripts:$PATH"
+export PATH="$LOCAL_BIN:$HOME/go/bin:$BUN_INSTALL/bin:$HOME/config/scripts:$PATH"
 
 # --- History ---
 HISTFILE="$HOME/.zsh_history"
@@ -54,8 +54,8 @@ alias cc='claude --dangerously-skip-permissions'
 [[ -n $TMUX && -n $GHOSTTY_RESOURCES_DIR ]] && export CLAUDE_CODE_TMUX_TRUECOLOR=1
 
 # --- Prompt ---
-autoload -U promptinit; promptinit
-prompt pure
+# Starship, shared with nushell: ~/.config/starship.toml -> starship/starship.toml
+eval "$(starship init zsh)"
 
 # --- Tools ---
 source <(fzf --zsh)
@@ -82,6 +82,3 @@ case ":$PATH:" in
   *) export PATH="$PNPM_HOME/bin:$PATH" ;;
 esac
 # pnpm end
-
-# bun completions
-[ -s "/Users/miivo/.bun/_bun" ] && source "/Users/miivo/.bun/_bun"

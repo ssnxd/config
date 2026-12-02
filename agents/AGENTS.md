@@ -6,26 +6,25 @@
 
 ## Verification
 - Never claim a fix works without running it. Show the command output as evidence.
-- Before applying a fix, confirm it does not break existing flows. Prefer a local end-to-end run over reasoning about the code.
-- Judge UI in the running local app, not from the source.
-
-## Deploys
-- A merge is not the end. Monitor the deploy logs until the deploy is live, then run the same end-to-end test against the deployed environment.
+- Test end to end, not by reasoning about the code: locally before you apply a fix, to confirm it does not break existing flows; then, after a merge, against the deployed environment once the deploy logs show it is live. A merge is not the end.
 - Fix the immediate cause now. For each deferred follow-up, ask before you open a GitHub issue. Do not open issues automatically.
 
 ## Git and PRs
 - Always use a git worktree when starting a new feature.
 - Name the branch for what it does, for example `fix/lf-charging-policy`. Do not put "worktree" in a branch name.
 - When work on a worktree is done, stop its running shells and delete the worktree.
+- Local commits on a feature branch are fine, for example to merge a finished worktree. Ask before you push.
+- `~/config` is live: its files are symlinked into place, so edits in a worktree do nothing until merged. Test from the worktree by pointing the tool at it (`XDG_CONFIG_HOME`, `STARSHIP_CONFIG`, `ZDOTDIR`), then fast-forward `main` locally.
 - Never mention Claude, AI, or the model in commit messages or PRs. Do not add "Co-Authored-By: Claude" or "Generated with Claude Code" lines.
 - Write PR titles and descriptions in Simplified Technical English (ASD-STE100): short sentences, active voice, one instruction per sentence, simple approved words.
 
 ## Terminals and other agents
-- Agents run in Rex or in tmux. Check which one first: `REX_SESSION` is set in Rex, `TMUX_PANE` in tmux.
-- One session per project in either one. The `ssnxd` session is for general work: housekeeping, terminals and browsers. Many Claude sessions can run on this machine at the same time.
-- Find your place first. Rex: `rex whoami --json`. Tmux: `tmux display-message -p -t "$TMUX_PANE" '#S:#I.#P'`. Message another Claude session only when told to, and only the one you were told to message.
-- Use `ListAgents`, then `SendMessage` (`notify_when_idle` to wait). Never type into another agent's pane with `rex send`, `rex send-key` or `tmux send-keys`.
-- Read panes only. Rex: `rex capture -b <block> --unwrap --trim`. Tmux: `tmux capture-pane -p -J -S -200` (`-J` joins wrapped lines).
+- Agents run in Rex (`REX_SESSION` and `REX_BLOCK` are set). tmux and Ghostty are deprecated.
+- One Rex session per project. Housekeeping, terminals and browsers go in the `master` session. Many Claude sessions can run on this machine at the same time.
+- Find your place first with `rex whoami --json`. Message another Claude session only when told to, and only the one you were told to message.
+- Claude Code: use `ListAgents`, then `SendMessage` (`notify_when_idle` to wait). Never type into another agent's pane with `rex send` or `rex send-key`.
+- Read panes only: `rex capture -b <block> --unwrap --trim`.
+- Rex settings: `rex do client.setting.<name>` toggles or cycles the setting when `value=` is left out. Always pass `value=`. Read settings with `defaults read com.superlogical.rex`.
 - Stop the servers, browsers, panes and tabs you start before you report. Never stop another session's.
 
 ## Browser control
@@ -60,7 +59,7 @@ General:
 - Do not patch speculatively. Find the cause with evidence first, and research the problem domain before changing code.
 - Give the estimated cost before starting an expensive run, such as heavy API use or a large agent fan-out.
 - Work through the full task list. Do not stop between independent items to check in.
-- Give subagents that search, fetch or do mechanical work `model: sonnet`. Let a subagent inherit the session model only when the work needs judgment, such as review or design.
+- Claude Code: give subagents that search, fetch or do mechanical work `model: sonnet`. Let a subagent inherit the session model only when the work needs judgment, such as review or design.
 - Estimate effort and timelines for AI execution, not human execution. Work that would take a human team weeks takes hours or days here. Never write plans in human-team units ("this week", "next sprint", "Effort M"); sequence by dependency and say what can start now.
 
 ## Artifacts

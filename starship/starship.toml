@@ -1,30 +1,20 @@
-# Powerline prompt in GitHub Dark (Rex's Merino Dark colours): path, git, version, then a chevron on
-# its own line. Used by zsh. Needs a Nerd Font (OpenMono Nerd).
+# Powerline prompt: path, git, version, then a chevron on
+# its own line. Colours are the terminal's ANSI palette, so the prompt follows
+# the Rex theme. Used by zsh. Needs a Nerd Font (OpenMono Nerd).
 "$schema" = "https://starship.rs/config-schema.json"
 
 add_newline = true
-palette = "merino"
 
 format = """
-[ $os](bg:blue fg:crust)\
+[ $os](bg:blue fg:#0d1117)\
 $directory\
 [\uE0B0](fg:blue bg:green)\
 $git_branch$git_status\
-[\uE0B0](fg:green bg:mauve)\
+[\uE0B0](fg:green bg:purple)\
 $package$git_commit\
-[\uE0B0](fg:mauve)\
+[\uE0B0](fg:purple)\
 $cmd_duration
 $character"""
-
-[palettes.merino]
-crust = "#0d1117"
-text = "#e6edf3"
-overlay1 = "#8b949e"
-blue = "#58a6ff"
-green = "#3fb950"
-mauve = "#bc8cff"
-red = "#ff7b72"
-yellow = "#d29922"
 
 [os]
 disabled = false
@@ -33,7 +23,7 @@ symbols = { Macos = "\uF179 ", Linux = "\uF17C ", Ubuntu = "\uF31B ", Debian = "
 
 [directory]
 format = "[ $path$read_only ]($style)"
-style = "bg:blue fg:crust"
+style = "bg:blue fg:#0d1117"
 truncation_length = 3
 truncate_to_repo = false
 read_only = " \U000F033E"
@@ -41,11 +31,11 @@ read_only = " \U000F033E"
 [git_branch]
 format = "[ $symbol $branch ]($style)"
 symbol = "\uE725"
-style = "bg:green fg:crust"
+style = "bg:green fg:#0d1117"
 
 [git_status]
 format = "[($all_status$ahead_behind )]($style)"
-style = "bg:green fg:crust"
+style = "bg:green fg:#0d1117"
 up_to_date = "✓"
 ahead = "⇡${count}"
 behind = "⇣${count}"
@@ -59,7 +49,7 @@ stashed = "\uF4A6"
 [package]
 format = "[ $symbol$version ]($style)"
 symbol = "\uF02B "
-style = "bg:mauve fg:crust"
+style = "bg:purple fg:#0d1117"
 display_private = true
 
 [git_commit]
@@ -67,11 +57,11 @@ format = "[ $tag ]($style)"
 tag_disabled = false
 tag_symbol = "\uF02B "
 only_detached = true
-style = "bg:mauve fg:crust"
+style = "bg:purple fg:#0d1117"
 
 [cmd_duration]
 format = " [$duration]($style)"
-style = "fg:overlay1"
+style = "fg:bright-black"
 min_time = 2000
 
 [character]

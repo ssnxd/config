@@ -149,6 +149,18 @@ return {
 	---------------------------------------------------------------------------
 	-- Modern completion engine (blink.cmp)
 	---------------------------------------------------------------------------
+	-- Types for the nvim API (vim.*) and installed plugins in lua_ls, loaded
+	-- only for Lua files. Replaces the old hand-written .luarc.json.
+	{
+		"folke/lazydev.nvim",
+		ft = "lua",
+		opts = {
+			library = {
+				{ path = "${3rd}/luv/library", words = { "vim%.uv" } },
+			},
+		},
+	},
+
 	{
 		"saghen/blink.cmp",
 		event = { "InsertEnter", "CmdlineEnter" }, -- also loads with nvim-lspconfig
@@ -200,7 +212,11 @@ return {
 					},
 				},
 				sources = {
-					default = { "lsp", "path", "snippets", "buffer" },
+					default = { "lazydev", "lsp", "path", "snippets", "buffer" },
+					providers = {
+						-- Module and plugin names in require() calls, ranked above LSP items.
+						lazydev = { name = "LazyDev", module = "lazydev.integrations.blink", score_offset = 100 },
+					},
 				},
 				cmdline = {
 					sources = { "buffer", "cmdline" },
@@ -341,12 +357,10 @@ return {
 				settings = {
 					Lua = {
 						runtime = { version = "LuaJIT" },
-						workspace = {
-							checkThirdParty = false,
-							library = { vim.env.VIMRUNTIME },
-						},
+						-- lazydev.nvim adds the nvim runtime and plugin types for nvim
+						-- config files; rex/.luarc.json does the same for Rex.
+						workspace = { checkThirdParty = false },
 						completion = { callSnippet = "Replace" },
-						diagnostics = { globals = { "vim" } },
 						hint = { enable = true },
 					},
 				},

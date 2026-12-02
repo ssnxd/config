@@ -8,11 +8,11 @@ palette = "mocha"
 format = """
 [ $os](bg:blue fg:crust)\
 $directory\
-[](fg:blue bg:green)\
+[\uE0B0](fg:blue bg:green)\
 $git_branch$git_status\
-[](fg:green bg:mauve)\
+[\uE0B0](fg:green bg:mauve)\
 $package$git_commit\
-[](fg:mauve)\
+[\uE0B0](fg:mauve)\
 $cmd_duration
 $character"""
 
@@ -29,18 +29,18 @@ yellow = "#f9e2af"
 [os]
 disabled = false
 format = "$symbol"
-symbols = { Macos = "", Linux = "", Ubuntu = "", Debian = "" }
+symbols = { Macos = "\uF179 ", Linux = "\uF17C ", Ubuntu = "\uF31B ", Debian = "\uF306 " }
 
 [directory]
 format = "[ $path$read_only ]($style)"
 style = "bg:blue fg:crust"
 truncation_length = 3
 truncate_to_repo = false
-read_only = " 󰌾"
+read_only = " \U000F033E"
 
 [git_branch]
 format = "[ $symbol $branch ]($style)"
-symbol = ""
+symbol = "\uE725"
 style = "bg:green fg:crust"
 
 [git_status]
@@ -54,18 +54,18 @@ modified = "!"
 untracked = "?"
 staged = "+"
 deleted = "✘"
-stashed = ""
+stashed = "\uF4A6"
 
 [package]
 format = "[ $symbol$version ]($style)"
-symbol = " "
+symbol = "\uF02B "
 style = "bg:mauve fg:crust"
 display_private = true
 
 [git_commit]
 format = "[ $tag ]($style)"
 tag_disabled = false
-tag_symbol = " "
+tag_symbol = "\uF02B "
 only_detached = true
 style = "bg:mauve fg:crust"
 

@@ -1,5 +1,5 @@
 # Powerline prompt in Catppuccin Mocha: path, git, version, then a chevron on
-# its own line. Shared by zsh and nushell. Needs a Nerd Font (OpenMono Nerd).
+# its own line. Used by zsh. Needs a Nerd Font (OpenMono Nerd).
 "$schema" = "https://starship.rs/config-schema.json"
 
 add_newline = true

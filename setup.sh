@@ -177,8 +177,7 @@ create_symlinks() {
     # Zsh
     create_symlink "$SCRIPT_DIR/zsh/zshrc" "$HOME/.zshrc"
 
-    # Nushell and the starship prompt
-    create_symlink "$SCRIPT_DIR/nushell" "$HOME/.config/nushell"
+    # Starship prompt
     create_symlink "$SCRIPT_DIR/starship/starship.toml" "$HOME/.config/starship.toml"
 
     # pgcli

@@ -54,7 +54,7 @@ alias cc='claude --dangerously-skip-permissions'
 [[ -n $TMUX && -n $GHOSTTY_RESOURCES_DIR ]] && export CLAUDE_CODE_TMUX_TRUECOLOR=1
 
 # --- Prompt ---
-# Starship, shared with nushell: ~/.config/starship.toml -> starship/starship.toml
+# Starship: ~/.config/starship.toml -> starship/starship.toml
 eval "$(starship init zsh)"
 
 # --- Tools ---

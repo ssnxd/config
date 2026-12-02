@@ -5,17 +5,21 @@ return {
 	---------------------------------------------------------------------------
 	-- Theme
 	---------------------------------------------------------------------------
+	-- GitHub Dark Default: the same colours as Rex's built-in Merino Dark theme,
+	-- so nvim matches the terminal around it.
 	{
-		"catppuccin/nvim",
-		name = "catppuccin",
+		"projekt0n/github-nvim-theme",
+		name = "github-theme",
+		lazy = false,
 		priority = 1000,
 		config = function()
-			require("catppuccin").setup({
-				flavour = "mocha",
-				transparent_background = false,
+			require("github-theme").setup({
+				options = {
+					transparent = false,
+					styles = { comments = "italic" }, -- OpenMono Nerd has a real italic
+				},
 			})
-
-			vim.cmd.colorscheme("catppuccin-nvim")
+			vim.cmd.colorscheme("github_dark_default")
 		end,
 	},
 
@@ -50,6 +54,7 @@ return {
 	{
 		"lukas-reineke/indent-blankline.nvim",
 		main = "ibl",
+		event = { "BufReadPost", "BufNewFile" },
 		opts = {
 			indent = {
 				char = "│",

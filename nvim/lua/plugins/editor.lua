@@ -42,6 +42,16 @@ return {
 	{
 		"ibhagwan/fzf-lua",
 		dependencies = { "echasnovski/mini.icons" },
+		cmd = "FzfLua",
+		-- Loads on first use of these keys (or :FzfLua), not at startup.
+		keys = {
+			{ "<C-p>", function() require("fzf-lua").files() end, desc = "Find files" },
+			{ "<C-\\>", function() require("fzf-lua").buffers() end, desc = "Find buffers" },
+			{ "<C-f>", function() require("fzf-lua").live_grep() end, desc = "Live grep" },
+			{ "<leader>fw", function() require("fzf-lua").grep_cword() end, desc = "Find word under cursor" },
+			{ "<leader>fh", function() require("fzf-lua").help_tags() end, desc = "Find help" },
+			{ "<leader>fr", function() require("fzf-lua").resume() end, desc = "Resume last search" },
+		},
 		config = function()
 			require("fzf-lua").setup({
 				"telescope", -- Use telescope-like defaults
@@ -99,26 +109,6 @@ return {
 					},
 				},
 			})
-
-			-- Fuzzy finder keymaps
-			vim.keymap.set("n", "<C-p>", function()
-				require("fzf-lua").files()
-			end, { desc = "Find files" })
-			vim.keymap.set("n", "<C-\\>", function()
-				require("fzf-lua").buffers()
-			end, { desc = "Find buffers" })
-			vim.keymap.set("n", "<C-f>", function()
-				require("fzf-lua").live_grep()
-			end, { desc = "Live grep" })
-			vim.keymap.set("n", "<leader>fw", function()
-				require("fzf-lua").grep_cword()
-			end, { desc = "Find word under cursor" })
-			vim.keymap.set("n", "<leader>fh", function()
-				require("fzf-lua").help_tags()
-			end, { desc = "Find help" })
-			vim.keymap.set("n", "<leader>fr", function()
-				require("fzf-lua").resume()
-			end, { desc = "Resume last search" })
 		end,
 	},
 
@@ -155,10 +145,15 @@ return {
 				"bash", -- noice cmdline highlighting
 			})
 
-			-- Enable treesitter highlighting for all supported filetypes
+			-- Tree-sitter highlighting where a parser exists. Old regex syntax is only
+			-- the fallback: with ":syntax manual" nvim no longer loads it for every
+			-- buffer (markdown pulled in markdown, html and css syntax files, ~25 ms).
+			vim.cmd("syntax manual")
 			vim.api.nvim_create_autocmd("FileType", {
 				callback = function(args)
-					pcall(vim.treesitter.start, args.buf) -- fails quietly when no parser exists
+					if not pcall(vim.treesitter.start, args.buf) then
+						vim.bo[args.buf].syntax = args.match
+					end
 				end,
 			})
 		end,
@@ -170,6 +165,7 @@ return {
 	{
 		"nvim-treesitter/nvim-treesitter-textobjects",
 		branch = "main",
+		event = "VeryLazy",
 		dependencies = { "nvim-treesitter/nvim-treesitter" },
 		config = function()
 			require("nvim-treesitter-textobjects").setup({
@@ -351,6 +347,7 @@ return {
 	---------------------------------------------------------------------------
 	{
 		"lewis6991/gitsigns.nvim",
+		event = "VeryLazy", -- attaches to open buffers once loaded
 		opts = {
 			signs = {
 				add = { text = "+" },

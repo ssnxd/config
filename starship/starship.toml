@@ -1,9 +1,9 @@
-# Powerline prompt in Catppuccin Mocha: path, git, version, then a chevron on
+# Powerline prompt in GitHub Dark (Rex's Merino Dark colours): path, git, version, then a chevron on
 # its own line. Used by zsh. Needs a Nerd Font (OpenMono Nerd).
 "$schema" = "https://starship.rs/config-schema.json"
 
 add_newline = true
-palette = "mocha"
+palette = "merino"
 
 format = """
 [ $os](bg:blue fg:crust)\
@@ -16,15 +16,15 @@ $package$git_commit\
 $cmd_duration
 $character"""
 
-[palettes.mocha]
-crust = "#11111b"
-text = "#cdd6f4"
-overlay1 = "#7f849c"
-blue = "#89b4fa"
-green = "#a6e3a1"
-mauve = "#cba6f7"
-red = "#f38ba8"
-yellow = "#f9e2af"
+[palettes.merino]
+crust = "#0d1117"
+text = "#e6edf3"
+overlay1 = "#8b949e"
+blue = "#58a6ff"
+green = "#3fb950"
+mauve = "#bc8cff"
+red = "#ff7b72"
+yellow = "#d29922"
 
 [os]
 disabled = false

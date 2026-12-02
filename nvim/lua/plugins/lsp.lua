@@ -24,6 +24,7 @@ return {
 	{
 		"williamboman/mason.nvim",
 		build = ":MasonUpdate",
+		cmd = { "Mason", "MasonInstall", "MasonUpdate", "MasonLog" },
 		config = function()
 			require("mason").setup({
 				ui = {
@@ -63,6 +64,7 @@ return {
 	---------------------------------------------------------------------------
 	{
 		"WhoIsSethDaniel/mason-tool-installer.nvim",
+		event = "VeryLazy",
 		dependencies = { "williamboman/mason.nvim" },
 		config = function()
 			require("mason-tool-installer").setup({
@@ -149,7 +151,7 @@ return {
 	---------------------------------------------------------------------------
 	{
 		"saghen/blink.cmp",
-		lazy = false,
+		event = { "InsertEnter", "CmdlineEnter" }, -- also loads with nvim-lspconfig
 		version = "1.*",
 		dependencies = {
 			"rafamadriz/friendly-snippets",
@@ -244,6 +246,9 @@ return {
 	---------------------------------------------------------------------------
 	{
 		"neovim/nvim-lspconfig",
+		-- After the first screen is drawn. vim.lsp.enable() also attaches the
+		-- servers to buffers that were opened before it ran.
+		event = "VeryLazy",
 		dependencies = {
 			"williamboman/mason-lspconfig.nvim",
 			"saghen/blink.cmp",

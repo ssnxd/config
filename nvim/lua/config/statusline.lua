@@ -7,22 +7,23 @@ local M = {}
 local L, R = "\238\130\182", "\238\130\180" -- U+E0B6 and U+E0B4, the round caps in tmux.conf
 local BRANCH = "\238\130\160" -- U+E0A0
 
+-- GitHub Dark Default, the palette of Rex's Merino Dark theme.
 local c = {
-	text = "#cdd6f4",
-	base = "#1e1e2e",
-	overlay0 = "#6c7086",
-	overlay1 = "#7f849c",
-	surface0 = "#313244",
-	surface2 = "#585b70",
-	crust = "#11111b",
-	blue = "#89b4fa",
-	green = "#a6e3a1",
-	peach = "#fab387",
-	red = "#f38ba8",
-	mauve = "#cba6f7",
-	yellow = "#f9e2af",
-	sky = "#89dceb",
-	teal = "#94e2d5",
+	text = "#e6edf3",
+	base = "#0d1117", -- replaced by the colorscheme's Normal background at load
+	overlay0 = "#6e7681",
+	overlay1 = "#8b949e",
+	surface0 = "#21262d",
+	surface2 = "#484f58",
+	crust = "#0d1117",
+	blue = "#58a6ff",
+	green = "#3fb950",
+	peach = "#f0883e",
+	red = "#ff7b72",
+	mauve = "#bc8cff",
+	yellow = "#d29922",
+	sky = "#56d4dd",
+	teal = "#39c5cf",
 }
 
 local function tmux_accent()
@@ -38,7 +39,7 @@ local accent = (tmux_accent() or c.blue):lower()
 
 -- A mode that has the same colour as the session accent would look like normal
 -- mode, so it takes a neighbouring colour instead.
-local alternates = { [c.green] = c.teal, [c.peach] = c.yellow, [c.red] = "#eba0ac", [c.mauve] = "#f5c2e7" }
+local alternates = { [c.green] = c.teal, [c.peach] = c.yellow, [c.red] = "#ffa198", [c.mauve] = "#d2a8ff" }
 local function mode_colour(colour)
 	return colour == accent and alternates[colour] or colour
 end

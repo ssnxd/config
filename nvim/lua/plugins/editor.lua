@@ -45,6 +45,7 @@ return {
 		config = function()
 			require("fzf-lua").setup({
 				"telescope", -- Use telescope-like defaults
+				fzf_colors = true, -- fzf takes its colours from the colorscheme
 				winopts = {
 					height = 0.85,
 					width = 0.80,

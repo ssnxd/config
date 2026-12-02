@@ -5,17 +5,21 @@ return {
 	---------------------------------------------------------------------------
 	-- Theme
 	---------------------------------------------------------------------------
+	-- Everforest (dark, medium): soft greens and greys that are easy on the eyes
+	-- in long markdown reading. Same palette as Rex, tmux, starship and fzf.
 	{
-		"catppuccin/nvim",
-		name = "catppuccin",
+		"sainnhe/everforest",
+		lazy = false,
 		priority = 1000,
+		init = function()
+			vim.g.everforest_background = "medium"
+			vim.g.everforest_enable_italic = 1 -- OpenMono Nerd has a real italic
+			vim.g.everforest_better_performance = 1 -- load highlights per filetype
+			vim.g.everforest_diagnostic_virtual_text = "colored"
+			vim.g.everforest_float_style = "dim" -- floats on a darker background
+		end,
 		config = function()
-			require("catppuccin").setup({
-				flavour = "mocha",
-				transparent_background = false,
-			})
-
-			vim.cmd.colorscheme("catppuccin-nvim")
+			vim.cmd.colorscheme("everforest")
 		end,
 	},
 

@@ -50,7 +50,14 @@ fi
 [ -s "$BUN_INSTALL/_bun" ] && source "$BUN_INSTALL/_bun"
 _cached_init rex rex rex completion zsh
 
-# --- Aliases ---
+# --- Colours (Everforest, same as Rex, nvim and tmux) ---
+# fzf (Ctrl-T, Alt-C, fzf-lua previews). bg -1 keeps the terminal background.
+export FZF_DEFAULT_OPTS="--color=bg:-1,bg+:#3d484d,fg:#d3c6aa,fg+:#d3c6aa,hl:#a7c080,hl+:#a7c080 \
+--color=info:#dbbc7f,prompt:#7fbbb3,pointer:#a7c080,marker:#e69875,spinner:#83c092 \
+--color=header:#859289,border:#4f585e,gutter:-1,query:#d3c6aa"
+# bat (and tools that call it for previews) uses the terminal's own palette.
+export BAT_THEME=ansi
+
 alias ls='eza'
 alias ll='eza -lh'
 alias la='eza -a'

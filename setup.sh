@@ -184,7 +184,7 @@ create_symlinks() {
     create_symlink "$SCRIPT_DIR/pgcli/config" "$HOME/.config/pgcli/config"
 
     # pspg (pager theme used by pgcli)
-    create_symlink "$SCRIPT_DIR/pgcli/pspg_theme_catppuccin" "$HOME/.pspg_theme_catppuccin"
+    create_symlink "$SCRIPT_DIR/pgcli/pspg_theme_everforest" "$HOME/.pspg_theme_everforest"
 }
 
 # -----------------------------------------------------------------------------

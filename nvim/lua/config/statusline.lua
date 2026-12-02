@@ -1,28 +1,27 @@
 -- Statusline drawn as pills to match the tmux status bar, and a quiet tabline.
 -- Normal mode, the current buffer and the position use the tmux session accent,
--- so nvim and tmux share one colour per session. Outside tmux the accent is blue.
+-- so nvim and tmux share one colour per session. Outside tmux the accent is green.
 
 local M = {}
 
 local L, R = "\238\130\182", "\238\130\180" -- U+E0B6 and U+E0B4, the round caps in tmux.conf
 local BRANCH = "\238\130\160" -- U+E0A0
 
+-- Everforest dark (medium). https://github.com/sainnhe/everforest/blob/master/palette.md
 local c = {
-	text = "#cdd6f4",
-	base = "#1e1e2e",
-	overlay0 = "#6c7086",
-	overlay1 = "#7f849c",
-	surface0 = "#313244",
-	surface2 = "#585b70",
-	crust = "#11111b",
-	blue = "#89b4fa",
-	green = "#a6e3a1",
-	peach = "#fab387",
-	red = "#f38ba8",
-	mauve = "#cba6f7",
-	yellow = "#f9e2af",
-	sky = "#89dceb",
-	teal = "#94e2d5",
+	fg = "#d3c6aa",
+	base = "#2d353b", -- replaced by the colorscheme's Normal background at load
+	grey1 = "#859289",
+	bg2 = "#3d484d",
+	bg4 = "#4f585e",
+	bg_dim = "#232a2e",
+	green = "#a7c080",
+	aqua = "#83c092",
+	blue = "#7fbbb3",
+	yellow = "#dbbc7f",
+	orange = "#e69875",
+	red = "#e67e80",
+	purple = "#d699b6",
 }
 
 local function tmux_accent()
@@ -34,11 +33,11 @@ local function tmux_accent()
 	return vim.v.shell_error == 0 and out:match("^#%x%x%x%x%x%x$") or nil
 end
 
-local accent = (tmux_accent() or c.blue):lower()
+local accent = (tmux_accent() or c.green):lower()
 
 -- A mode that has the same colour as the session accent would look like normal
 -- mode, so it takes a neighbouring colour instead.
-local alternates = { [c.green] = c.teal, [c.peach] = c.yellow, [c.red] = "#eba0ac", [c.mauve] = "#f5c2e7" }
+local alternates = { [c.green] = c.aqua, [c.orange] = c.yellow, [c.red] = c.orange, [c.purple] = c.blue, [c.blue] = c.aqua }
 local function mode_colour(colour)
 	return colour == accent and alternates[colour] or colour
 end
@@ -47,48 +46,51 @@ end
 local modes = {
 	n = { "normal", accent },
 	i = { "insert", mode_colour(c.green) },
-	v = { "visual", mode_colour(c.peach) },
-	V = { "v-line", mode_colour(c.peach) },
-	["\22"] = { "v-block", mode_colour(c.peach) },
-	s = { "select", mode_colour(c.peach) },
-	S = { "s-line", mode_colour(c.peach) },
-	["\19"] = { "s-block", mode_colour(c.peach) },
+	v = { "visual", mode_colour(c.orange) },
+	V = { "v-line", mode_colour(c.orange) },
+	["\22"] = { "v-block", mode_colour(c.orange) },
+	s = { "select", mode_colour(c.orange) },
+	S = { "s-line", mode_colour(c.orange) },
+	["\19"] = { "s-block", mode_colour(c.orange) },
 	R = { "replace", mode_colour(c.red) },
-	c = { "command", mode_colour(c.mauve) },
-	r = { "prompt", mode_colour(c.mauve) },
-	["!"] = { "shell", mode_colour(c.mauve) },
+	c = { "command", mode_colour(c.purple) },
+	r = { "prompt", mode_colour(c.purple) },
+	["!"] = { "shell", mode_colour(c.purple) },
 	t = { "terminal", mode_colour(c.green) },
 }
 
 local function set_highlights()
 	local hl = vim.api.nvim_set_hl
-	hl(0, "StatusLine", { fg = c.text, bg = c.base })
-	hl(0, "StatusLineNC", { fg = c.overlay1, bg = c.base })
+	-- Bars sit on the theme's own background.
+	local normal_bg = vim.api.nvim_get_hl(0, { name = "Normal", link = false }).bg
+	c.base = normal_bg and string.format("#%06x", normal_bg) or "#2d353b"
+	hl(0, "StatusLine", { fg = c.fg, bg = c.base })
+	hl(0, "StatusLineNC", { fg = c.grey1, bg = c.base })
 	hl(0, "TabLineFill", { bg = c.base })
 
 	-- Solid pill: dark text on the accent, like the tmux session pill.
-	hl(0, "BarAccent", { fg = c.crust, bg = accent, bold = true })
+	hl(0, "BarAccent", { fg = c.bg_dim, bg = accent, bold = true })
 	hl(0, "BarAccentCap", { fg = accent, bg = c.base })
-	hl(0, "BarAccentSep", { fg = c.surface2, bg = accent })
+	hl(0, "BarAccentSep", { fg = c.bg4, bg = accent })
 	-- Soft pill: accent text on surface0, like another tmux session.
-	hl(0, "BarSoft", { fg = accent, bg = c.surface0 })
-	hl(0, "BarSoftCap", { fg = c.surface0, bg = c.base })
+	hl(0, "BarSoft", { fg = accent, bg = c.bg2 })
+	hl(0, "BarSoftCap", { fg = c.bg2, bg = c.base })
 
-	hl(0, "BarTabCurrent", { fg = c.text, bg = c.base, sp = accent, underline = true })
-	hl(0, "BarText", { fg = c.text, bg = c.base })
-	hl(0, "BarMuted", { fg = c.overlay1, bg = c.base })
-	hl(0, "BarDot", { fg = c.peach, bg = c.base })
+	hl(0, "BarTabCurrent", { fg = c.fg, bg = c.base, sp = accent, underline = true })
+	hl(0, "BarText", { fg = c.fg, bg = c.base })
+	hl(0, "BarMuted", { fg = c.grey1, bg = c.base })
+	hl(0, "BarDot", { fg = c.orange, bg = c.base })
 	hl(0, "BarAdd", { fg = c.green, bg = c.base })
 	hl(0, "BarChange", { fg = c.yellow, bg = c.base })
 	hl(0, "BarDelete", { fg = c.red, bg = c.base })
 	hl(0, "BarError", { fg = c.red, bg = c.base })
 	hl(0, "BarWarn", { fg = c.yellow, bg = c.base })
-	hl(0, "BarInfo", { fg = c.sky, bg = c.base })
-	hl(0, "BarHint", { fg = c.teal, bg = c.base })
+	hl(0, "BarInfo", { fg = c.blue, bg = c.base })
+	hl(0, "BarHint", { fg = c.aqua, bg = c.base })
 
 	for _, mode in pairs(modes) do
 		local name = "BarMode" .. mode[2]:sub(2)
-		hl(0, name, { fg = c.crust, bg = mode[2], bold = true })
+		hl(0, name, { fg = c.bg_dim, bg = mode[2], bold = true })
 		hl(0, name .. "Cap", { fg = mode[2], bg = c.base })
 	end
 end

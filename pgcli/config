@@ -8,7 +8,7 @@
 vi = True
 
 # Base Pygments style for SQL syntax highlighting. We use a dark base and
-# then override individual tokens below to match Catppuccin Mocha.
+# then override individual tokens below to match Everforest.
 syntax_style = native
 
 # Multi-line queries; execute with Alt+Enter in safe mode.
@@ -34,57 +34,56 @@ log_file = default
 destructive_warning = drop, shutdown, delete, truncate, alter, update, unconditional_update
 
 # Nicer scrolling table pager with frozen headers/columns (brew "pspg").
-# Uses the Catppuccin Mocha custom theme in ~/.pspg_theme_catppuccin.
-pager = pspg --custom-style=catppuccin --rr=2
+# Uses the Everforest custom theme in ~/.pspg_theme_everforest.
+pager = pspg --custom-style=everforest --rr=2
 
-# --- Catppuccin Mocha ---
-# Palette:
-#   base #1e1e2e  text #cdd6f4  subtext0 #a6adc8
-#   surface0 #313244  surface1 #45475a  surface2 #585b70  overlay0 #6c7086
-#   blue #89b4fa  lavender #b4befe  sapphire #74c7ec  teal #94e2d5
-#   green #a6e3a1  yellow #f9e2af  peach #fab387  maroon #eba0ac
-#   red #f38ba8  mauve #cba6f7  pink #f5c2e7  flamingo #f2cdcd
-[colors]
+# --- Everforest dark (medium) ---
+# Same palette as nvim, Rex and tmux.
+# https://github.com/sainnhe/everforest/blob/master/palette.md
+#   bg_dim #232a2e  bg0 #2d353b  bg2 #3d484d  bg3 #475258  bg4 #4f585e
+#   fg #d3c6aa  grey1 #859289  grey2 #9da9a0
+#   red #e67e80  orange #e69875  yellow #dbbc7f  green #a7c080
+#   aqua #83c092  blue #7fbbb3  purple #d699b6
 
 # Completion menu
-completion-menu.completion.current = 'bg:#89b4fa #1e1e2e'
-completion-menu.completion = 'bg:#313244 #cdd6f4'
-completion-menu.meta.completion.current = 'bg:#74c7ec #1e1e2e'
-completion-menu.meta.completion = 'bg:#45475a #a6adc8'
-completion-menu.multi-column-meta = 'bg:#45475a #cdd6f4'
+completion-menu.completion.current = 'bg:#7fbbb3 #2d353b'
+completion-menu.completion = 'bg:#3d484d #d3c6aa'
+completion-menu.meta.completion.current = 'bg:#83c092 #2d353b'
+completion-menu.meta.completion = 'bg:#475258 #9da9a0'
+completion-menu.multi-column-meta = 'bg:#475258 #d3c6aa'
 
 # Scrollbar (completion menu)
-scrollbar.arrow = 'bg:#1e1e2e'
-scrollbar.background = 'bg:#313244'
-scrollbar.button = 'bg:#585b70'
+scrollbar.arrow = 'bg:#2d353b'
+scrollbar.background = 'bg:#3d484d'
+scrollbar.button = 'bg:#4f585e'
 
 # Selection / search
-selected = 'bg:#585b70 #cdd6f4'
-search = 'bg:#f9e2af #1e1e2e'
-search.current = 'bg:#a6e3a1 #1e1e2e'
+selected = 'bg:#4f585e #d3c6aa'
+search = 'bg:#dbbc7f #2d353b'
+search.current = 'bg:#a7c080 #2d353b'
 
 # Bottom toolbar
-bottom-toolbar = 'bg:#313244 #cdd6f4'
-bottom-toolbar.off = 'bg:#313244 #6c7086'
-bottom-toolbar.on = 'bg:#313244 #a6e3a1'
-bottom-toolbar.transaction.valid = 'bg:#313244 #a6e3a1'
-bottom-toolbar.transaction.failed = 'bg:#313244 #f38ba8'
+bottom-toolbar = 'bg:#3d484d #d3c6aa'
+bottom-toolbar.off = 'bg:#3d484d #859289'
+bottom-toolbar.on = 'bg:#3d484d #a7c080'
+bottom-toolbar.transaction.valid = 'bg:#3d484d #a7c080'
+bottom-toolbar.transaction.failed = 'bg:#3d484d #e67e80'
 
 # Query result output (cli_helpers)
-output.header = 'bold #89b4fa'
+output.header = 'bold #7fbbb3'
 output.odd-row =
 output.even-row =
-output.null = '#6c7086'
+output.null = '#859289'
 
 # SQL syntax highlighting (Pygments tokens)
-keyword = 'bold #cba6f7'
-name = '#cdd6f4'
-name.builtin = '#89b4fa'
-name.function = '#89b4fa'
-literal.string = '#a6e3a1'
-literal.string.single = '#a6e3a1'
-literal.number = '#fab387'
-operator = '#94e2d5'
-punctuation = '#a6adc8'
-comment = 'italic #6c7086'
-comment.single = 'italic #6c7086'
+keyword = 'bold #e67e80'
+name = '#d3c6aa'
+name.builtin = '#a7c080'
+name.function = '#a7c080'
+literal.string = '#83c092'
+literal.string.single = '#83c092'
+literal.number = '#d699b6'
+operator = '#e69875'
+punctuation = '#9da9a0'
+comment = 'italic #859289'
+comment.single = 'italic #859289'

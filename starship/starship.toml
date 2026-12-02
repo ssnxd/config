@@ -1,30 +1,31 @@
-# Powerline prompt in Catppuccin Mocha: path, git, version, then a chevron on
+# Powerline prompt in Everforest: path, git, version, then a chevron on
 # its own line. Used by zsh. Needs a Nerd Font (OpenMono Nerd).
 "$schema" = "https://starship.rs/config-schema.json"
 
 add_newline = true
-palette = "mocha"
+palette = "everforest"
 
 format = """
-[ $os](bg:blue fg:crust)\
+[ $os](bg:green fg:bg0)\
 $directory\
-[\uE0B0](fg:blue bg:green)\
+[\uE0B0](fg:green bg:blue)\
 $git_branch$git_status\
-[\uE0B0](fg:green bg:mauve)\
+[\uE0B0](fg:blue bg:purple)\
 $package$git_commit\
-[\uE0B0](fg:mauve)\
+[\uE0B0](fg:purple)\
 $cmd_duration
 $character"""
 
-[palettes.mocha]
-crust = "#11111b"
-text = "#cdd6f4"
-overlay1 = "#7f849c"
-blue = "#89b4fa"
-green = "#a6e3a1"
-mauve = "#cba6f7"
-red = "#f38ba8"
-yellow = "#f9e2af"
+[palettes.everforest]
+bg0 = "#2d353b"
+fg = "#d3c6aa"
+grey1 = "#859289"
+green = "#a7c080"
+aqua = "#83c092"
+blue = "#7fbbb3"
+purple = "#d699b6"
+red = "#e67e80"
+yellow = "#dbbc7f"
 
 [os]
 disabled = false
@@ -33,7 +34,7 @@ symbols = { Macos = "\uF179 ", Linux = "\uF17C ", Ubuntu = "\uF31B ", Debian = "
 
 [directory]
 format = "[ $path$read_only ]($style)"
-style = "bg:blue fg:crust"
+style = "bg:green fg:bg0"
 truncation_length = 3
 truncate_to_repo = false
 read_only = " \U000F033E"
@@ -41,11 +42,11 @@ read_only = " \U000F033E"
 [git_branch]
 format = "[ $symbol $branch ]($style)"
 symbol = "\uE725"
-style = "bg:green fg:crust"
+style = "bg:blue fg:bg0"
 
 [git_status]
 format = "[($all_status$ahead_behind )]($style)"
-style = "bg:green fg:crust"
+style = "bg:blue fg:bg0"
 up_to_date = "✓"
 ahead = "⇡${count}"
 behind = "⇣${count}"
@@ -59,7 +60,7 @@ stashed = "\uF4A6"
 [package]
 format = "[ $symbol$version ]($style)"
 symbol = "\uF02B "
-style = "bg:mauve fg:crust"
+style = "bg:purple fg:bg0"
 display_private = true
 
 [git_commit]
@@ -67,11 +68,11 @@ format = "[ $tag ]($style)"
 tag_disabled = false
 tag_symbol = "\uF02B "
 only_detached = true
-style = "bg:mauve fg:crust"
+style = "bg:purple fg:bg0"
 
 [cmd_duration]
 format = " [$duration]($style)"
-style = "fg:overlay1"
+style = "fg:grey1"
 min_time = 2000
 
 [character]

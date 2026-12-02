@@ -11,14 +11,14 @@ PALETTE=(mauve green peach blue red teal yellow pink)
 
 name_to_hex() {
 	case "$1" in
-	mauve) printf 'cba6f7' ;;
-	green) printf 'a6e3a1' ;;
-	peach) printf 'fab387' ;;
-	blue) printf '89b4fa' ;;
-	red) printf 'f38ba8' ;;
-	teal) printf '94e2d5' ;;
-	yellow) printf 'f9e2af' ;;
-	pink) printf 'f5c2e7' ;;
+	mauve) printf 'bc8cff' ;;
+	green) printf '3fb950' ;;
+	peach) printf 'f0883e' ;;
+	blue) printf '58a6ff' ;;
+	red) printf 'ff7b72' ;;
+	teal) printf '39c5cf' ;;
+	yellow) printf 'd29922' ;;
+	pink) printf 'd2a8ff' ;;
 	\#[0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F]) printf '%s' "${1#\#}" ;;
 	*) return 1 ;;
 	esac

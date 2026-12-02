@@ -2,7 +2,7 @@
 
 Dotfiles with configuration for Neovim, Ghostty, Tmux, and Rex.
 
-Theme: [catppuccin mocha](https://catppuccin.com/)
+Theme: Rex's Merino Dark (GitHub Dark colours)
 
 ## Quick Start
 

@@ -7,18 +7,18 @@
 set -euo pipefail
 
 MAP_FILE="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)/tmux/session-colors"
-# Everforest colours. Old Catppuccin names in session-colors still work.
-PALETTE=(green blue purple orange aqua yellow red)
+PALETTE=(mauve green peach blue red teal yellow pink)
 
 name_to_hex() {
 	case "$1" in
-	green) printf 'a7c080' ;;
-	blue | sky) printf '7fbbb3' ;;
-	purple | mauve | pink) printf 'd699b6' ;;
-	orange | peach) printf 'e69875' ;;
-	aqua | teal) printf '83c092' ;;
-	yellow) printf 'dbbc7f' ;;
-	red) printf 'e67e80' ;;
+	mauve) printf 'cba6f7' ;;
+	green) printf 'a6e3a1' ;;
+	peach) printf 'fab387' ;;
+	blue) printf '89b4fa' ;;
+	red) printf 'f38ba8' ;;
+	teal) printf '94e2d5' ;;
+	yellow) printf 'f9e2af' ;;
+	pink) printf 'f5c2e7' ;;
 	\#[0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F][0-9a-fA-F]) printf '%s' "${1#\#}" ;;
 	*) return 1 ;;
 	esac

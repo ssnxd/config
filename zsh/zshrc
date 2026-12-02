@@ -23,6 +23,23 @@ setopt share_history hist_ignore_dups hist_ignore_space hist_reduce_blanks
 HOMEBREW_PREFIX="${HOMEBREW_PREFIX:-/opt/homebrew}"
 fpath=("$HOMEBREW_PREFIX/share/zsh/site-functions" $fpath)
 
+# --- Cached tool init ---
+# Tools print their shell setup; running them on every launch costs ~90 ms.
+# Save each one's output and source the compiled file instead. A file is
+# rebuilt when its tool's binary is newer, so upgrades refresh it.
+# Force a rebuild: rm -rf ~/.cache/zsh/init
+_zinit_dir="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/init"
+_cached_init() { # _cached_init NAME BINARY COMMAND... (BINARY: name on PATH or a path)
+  local name=$1 bin=$2; shift 2
+  [[ $bin == */* ]] || bin=$commands[$bin]
+  [[ -n $bin && -e $bin ]] || return 0
+  local file="$_zinit_dir/$name.zsh"
+  if [[ ! -s $file || $bin -nt $file ]]; then
+    mkdir -p "$_zinit_dir" && "$@" >| "$file" && zcompile "$file"
+  fi
+  source "$file"
+}
+
 # --- Completion ---
 autoload -Uz compinit
 compinit -C
@@ -31,15 +48,7 @@ if [[ ! -f "$HOME/.zcompdump.zwc" || "$HOME/.zcompdump" -nt "$HOME/.zcompdump.zw
   zcompile "$HOME/.zcompdump"
 fi
 [ -s "$BUN_INSTALL/_bun" ] && source "$BUN_INSTALL/_bun"
-# Rex: cache its completion script; regenerate when the rex binary changes
-if (( $+commands[rex] )); then
-  _rex_comp="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/_rex"
-  if [[ ! -s $_rex_comp || $commands[rex] -nt $_rex_comp ]]; then
-    mkdir -p "${_rex_comp:h}" && rex completion zsh >| "$_rex_comp"
-  fi
-  source "$_rex_comp"
-  unset _rex_comp
-fi
+_cached_init rex rex rex completion zsh
 
 # --- Aliases ---
 alias ls='eza'
@@ -55,14 +64,29 @@ alias cc='claude --dangerously-skip-permissions'
 
 # --- Prompt ---
 # Starship: ~/.config/starship.toml -> starship/starship.toml
-eval "$(starship init zsh)"
+# Starship's init runs `starship prompt --continuation` on every load; bake its
+# output into the cache instead.
+_starship_init() {
+  starship init zsh --print-full-init | grep -v '^PROMPT2='
+  print -r -- "PROMPT2=${(q)$(starship prompt --continuation)}"
+}
+_cached_init starship starship _starship_init
+unfunction _starship_init
 
 # --- Tools ---
-source <(fzf --zsh)
-command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
-command -v atuin  >/dev/null && eval "$(atuin init zsh --disable-up-arrow)"
-command -v direnv >/dev/null && eval "$(direnv hook zsh)"
-command -v wt     >/dev/null && eval "$(command wt config shell init zsh)"
+_cached_init fzf    fzf    fzf --zsh
+_cached_init zoxide zoxide zoxide init zsh
+# Atuin's init spawns `atuin uuid` for the session ID (~16 ms). Make the same
+# UUIDv7 (32 hex chars) here so the init skips it.
+if [[ -z ${ATUIN_SESSION:-} || ${ATUIN_SHLVL:-} != $SHLVL ]]; then
+  zmodload zsh/datetime
+  printf -v ATUIN_SESSION '%012x7%03x%x%03x%04x%04x%04x' $(( int(EPOCHREALTIME * 1000) )) \
+    $(( RANDOM & 0xfff )) $(( 8 + RANDOM % 4 )) $(( RANDOM & 0xfff )) $RANDOM $RANDOM $RANDOM
+  export ATUIN_SESSION ATUIN_SHLVL=$SHLVL
+fi
+_cached_init atuin  atuin  atuin init zsh --disable-up-arrow
+_cached_init direnv direnv direnv hook zsh
+_cached_init wt     wt     wt config shell init zsh
 
 # --- Local overrides (secrets, work paths; not in git) ---
 [ -f "$HOME/.zshrc.local" ] && source "$HOME/.zshrc.local"
@@ -72,8 +96,16 @@ source "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
 [ -f "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ] && \
   source "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
 
-# Vite+ bin (https://viteplus.dev)
-. "$HOME/.vite-plus/env"
+# Vite+ bin (https://viteplus.dev). Its env file runs `vp` for completions on
+# every load; cache it with that output baked in.
+_vp_init() {
+  local line comp=$(VP_COMPLETE=zsh command vp)
+  while IFS= read -r line; do
+    [[ $line == *'eval "$(VP_COMPLETE=zsh command vp)"'* ]] && print -r -- "$comp" || print -r -- "$line"
+  done < "$HOME/.vite-plus/env"
+}
+[[ -f $HOME/.vite-plus/env ]] && _cached_init vite-plus "$HOME/.vite-plus/bin/vp" _vp_init
+unfunction _vp_init _cached_init; unset _zinit_dir
 
 # pnpm
 export PNPM_HOME="/Users/miivo/Library/pnpm"

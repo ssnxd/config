@@ -177,8 +177,10 @@ create_symlinks() {
     # Zsh
     create_symlink "$SCRIPT_DIR/zsh/zshrc" "$HOME/.zshrc"
 
-    # Starship prompt
-    create_symlink "$SCRIPT_DIR/starship/starship.toml" "$HOME/.config/starship.toml"
+    # Prompt git state (zsh/prompt.zsh): gitstatus daemon
+    if [[ ! -d "$HOME/.local/share/gitstatus" ]]; then
+        git clone --depth=1 https://github.com/romkatv/gitstatus "$HOME/.local/share/gitstatus"
+    fi
 
     # pgcli
     create_symlink "$SCRIPT_DIR/pgcli/config" "$HOME/.config/pgcli/config"

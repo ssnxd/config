@@ -66,15 +66,8 @@ alias cc='claude --dangerously-skip-permissions'
 [[ -n $TMUX && -n $GHOSTTY_RESOURCES_DIR ]] && export CLAUDE_CODE_TMUX_TRUECOLOR=1
 
 # --- Prompt ---
-# Starship: ~/.config/starship.toml -> starship/starship.toml
-# Starship's init runs `starship prompt --continuation` on every load; bake its
-# output into the cache instead.
-_starship_init() {
-  starship init zsh --print-full-init | grep -v '^PROMPT2='
-  print -r -- "PROMPT2=${(q)$(starship prompt --continuation)}"
-}
-_cached_init starship starship _starship_init
-unfunction _starship_init
+# Drawn by zsh with gitstatus for git state: zsh/prompt.zsh
+source "${${(%):-%x}:A:h}/prompt.zsh"
 
 # --- Tools ---
 _cached_init fzf    fzf    fzf --zsh
@@ -83,9 +76,11 @@ _cached_init zoxide zoxide zoxide init zsh
 # UUIDv7 (32 hex chars) here so the init skips it.
 if [[ -z ${ATUIN_SESSION:-} || ${ATUIN_SHLVL:-} != $SHLVL ]]; then
   zmodload zsh/datetime
-  printf -v ATUIN_SESSION '%012x7%03x%x%03x%04x%04x%04x' $(( int(EPOCHREALTIME * 1000) )) \
+  typeset -i _ms=$(( EPOCHREALTIME * 1000 ))   # integer: drops the fraction
+  printf -v ATUIN_SESSION '%012x7%03x%x%03x%04x%04x%04x' $_ms \
     $(( RANDOM & 0xfff )) $(( 8 + RANDOM % 4 )) $(( RANDOM & 0xfff )) $RANDOM $RANDOM $RANDOM
   export ATUIN_SESSION ATUIN_SHLVL=$SHLVL
+  unset _ms
 fi
 _cached_init atuin  atuin  atuin init zsh --disable-up-arrow
 _cached_init direnv direnv direnv hook zsh

@@ -13,7 +13,6 @@ brew "tree-sitter"             # Parser generator (required by nvim-treesitter)
 brew "tree-sitter-cli"         # CLI tool for nvim-treesitter
 brew "tmux"                    # Terminal multiplexer
 brew "eza"                     # Modern replacement for ls
-brew "starship"                # Shell prompt
 brew "pgcli"                   # Better pg interface
 brew "pspg"                    # Table pager for pgcli/psql
 brew "jq"                      # JSON processor

@@ -57,7 +57,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "$HOME/config/agents/claude/hooks/gh-merge-guard.sh",
+            "command": "$HOME/config/agents/claude/hooks/gh-merge-guard.py",
             "timeout": 5
           }
         ]

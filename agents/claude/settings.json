@@ -51,6 +51,16 @@
             "async": true
           }
         ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/config/agents/claude/hooks/gh-merge-guard.sh",
+            "timeout": 5
+          }
+        ]
       }
     ],
     "SessionEnd": [

@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+# Run one gh command as a given logged-in account, without `gh auth switch`.
+# The token is set for this process only, so parallel sessions do not clash.
+#
+#   gh-as MiivoDev pr merge 1480 --squash
+#   gh-as ssnxd pr create --fill
+
+set -euo pipefail
+
+usage() {
+	printf 'Usage: %s <github-user> <gh args...>\n' "$(basename "$0")" >&2
+	printf 'Accounts: see `gh auth status`.\n' >&2
+}
+
+if [[ $# -lt 2 || $1 == -h || $1 == --help ]]; then
+	usage
+	exit 2
+fi
+
+user=$1
+shift
+
+if ! token="$(gh auth token --hostname github.com --user "$user" 2>/dev/null)" || [[ -z $token ]]; then
+	printf 'gh-as: account "%s" is not logged in to gh. Run: gh auth login\n' "$user" >&2
+	exit 1
+fi
+
+unset GITHUB_TOKEN
+GH_TOKEN="$token" exec gh "$@"

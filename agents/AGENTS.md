@@ -28,7 +28,9 @@
 - Stop the servers, browsers, panes and tabs you start before you report. Never stop another session's.
 
 ## Browser control
-Two browsers. terminal-browser is only for showing pages in the chat. dia-cdp does everything else.
+Two browsers. terminal-browser is only for showing pages in the chat. wombi does everything else.
+
+Pilot: wombi replaces dia-cdp from 2026-12-08 to 2026-12-15. If wombi fails at a task or interrupts Suraj, say what failed and add one dated line to `~/.config/wombi/pilot-log.md`. Use the old `dia-cdp` skill (`/dia-cdp`) only when Suraj says so.
 
 **terminal-browser** (load the `terminal-browser` skill; open with `--split right` beside the chat). Use it for:
 - Showing artifacts: quick artifacts, and claude.ai artifact links (it is signed in to claude.ai).
@@ -36,7 +38,7 @@ Two browsers. terminal-browser is only for showing pages in the chat. dia-cdp do
 
 Use terminal-browser only for these two. Its viewport is small, so do not use it for localhost, testing, verification, PR reviews or anything else.
 
-**dia-cdp** (load the `dia-cdp` skill first). Use it for all other browser work:
+**wombi** (load the `wombi` skill first). Use it for all other browser work:
 - localhost checks, testing and verification: end-to-end runs, local and deployed tests, verifying a fix, PR reviews, debugging, screenshots and recordings for PRs.
 - Generated HTML reports and docs pages.
 - Anything behind a login other than claude.ai: Miivo tools, client admin (Shopify), mail, Slack or Google web apps, and anything that needs a specific Dia profile.
@@ -47,7 +49,7 @@ terminal-browser rules:
 - Close only the panes you opened (`rex block close <pane>`), and check `terminal-browser ls` before you report.
 
 General:
-- Do not call `Target.createTarget` yourself and do not open new browser windows.
+- Do not call `Target.createTarget` yourself, do not connect to the debugging port yourself, and do not open new browser windows.
 - Use the Claude in Chrome extension only when neither tool works, and say so.
 
 ## Workspace
@@ -77,7 +79,7 @@ Pick skills by the task, so they do not pull against each other:
 - Define vague words before acting on them: "bolder" or "cleaner" must become a concrete change.
 
 Visual check before you call UI work done. It is required:
-1. Open the page with `dia-cdp` at 1440 px and 390 px wide. Screenshot both.
+1. Open the page with `wombi` at 1440 px and 390 px wide (`wombi viewport <tab> 1440x900`, then `390x844`). Screenshot both.
 2. Compare each screenshot with the reference: the Figma frame, the screen it must match, or the token plan. List the differences, fix them, screenshot again.
 3. Run `DO_NOT_TRACK=1 npx impeccable@4.13.1 detect <changed files or dir>` (exit 2 means findings). Fix each finding or say why it stays. Source scans run pattern rules only; for contrast and tiny text, run it on the page URL too.
 4. Run `userinterface-wiki` on the changed files as the last file:line audit.

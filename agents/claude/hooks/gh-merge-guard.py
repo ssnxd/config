@@ -2,6 +2,9 @@
 """Claude Code PreToolUse hook (Bash).
 
 Blocks PR merges that do not run as MiivoDev through `gh-as MiivoDev ...`.
+Exception: a repo owned by a personal account in PERSONAL_OWNERS merges as that
+account (`gh-as ssnxd pr merge ...`), because MiivoDev has no access there. The
+repo comes from `-R/--repo`, else from the origin remote of the hook's cwd.
 The command is parsed like a shell: only words in command position count, so
 text that merely mentions a merge (echo, commit messages, grep patterns,
 heredoc bodies fed to cat) is allowed. Merges hidden in `$(...)`, backticks,
@@ -12,11 +15,18 @@ import json
 import os
 import re
 import shlex
+import subprocess
 import sys
 
 MERGE_USER = "MiivoDev"
+# Personal accounts whose own repos merge as themselves.
+PERSONAL_OWNERS = {"ssnxd"}
 HINT = (f"PRs must be merged as {MERGE_USER}. Use: gh-as {MERGE_USER} pr merge <number> [flags]. "
+        f"Repos owned by {', '.join(sorted(PERSONAL_OWNERS))} merge as the owner: "
+        "gh-as <owner> pr merge <number> --repo <owner>/<repo>. "
         "Do not use gh auth switch or GH_TOKEN.")
+REMOTE_OWNER = re.compile(r"github\.com[:/]([^/]+)/")
+CWD = None
 
 SEPARATORS = {";", ";;", "&", "&&", "||", "|", "|&", "(", ")", "{", "}", "!"}
 SHELLS = {"bash", "sh", "zsh", "dash"}
@@ -46,6 +56,33 @@ def is_merge(gh_args):
     if pos and pos[0] == "api":
         return any(API_MERGE.search(a) for a in gh_args[1:])
     return False
+
+
+def repo_owner(gh_args):
+    """Owner of the repo a gh command targets: -R/--repo, else the cwd's origin remote."""
+    for i, a in enumerate(gh_args):
+        if a in ("-R", "--repo") and i + 1 < len(gh_args):
+            return gh_args[i + 1].split("/")[-2] if "/" in gh_args[i + 1] else None
+        if a.startswith("--repo="):
+            v = a.split("=", 1)[1]
+            return v.split("/")[-2] if "/" in v else None
+        if a.startswith("-R") and len(a) > 2:
+            v = a[2:]
+            return v.split("/")[-2] if "/" in v else None
+    try:
+        url = subprocess.run(["git", "-C", CWD or ".", "remote", "get-url", "origin"],
+                             capture_output=True, text=True, timeout=5).stdout
+    except Exception:
+        return None
+    m = REMOTE_OWNER.search(url)
+    return m.group(1) if m else None
+
+
+def allowed_user(user, gh_args):
+    if user.lower() == MERGE_USER.lower():
+        return True
+    owner = repo_owner(gh_args)
+    return bool(owner) and owner.lower() == user.lower() and owner.lower() in PERSONAL_OWNERS
 
 
 def split_heredocs(text):
@@ -122,7 +159,7 @@ def check(text, depth=0):
         name, args = os.path.basename(words[i]), words[i + 1:]
         if name == "gh" and is_merge(args):
             deny("Blocked: merge with plain gh runs as the active account.")
-        if name == "gh-as" and args and is_merge(args[1:]) and args[0].lower() != MERGE_USER.lower():
+        if name == "gh-as" and args and is_merge(args[1:]) and not allowed_user(args[0], args[1:]):
             deny(f"Blocked: merge as {args[0]}.")
         if name in SHELLS:
             for j, a in enumerate(args):
@@ -134,8 +171,11 @@ def check(text, depth=0):
 
 
 def main():
+    global CWD
     try:
-        cmd = json.load(sys.stdin).get("tool_input", {}).get("command") or ""
+        data = json.load(sys.stdin)
+        cmd = data.get("tool_input", {}).get("command") or ""
+        CWD = data.get("cwd")
     except Exception:
         return
     if "merge" not in cmd.lower():

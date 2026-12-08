@@ -62,6 +62,32 @@ General:
 - Claude Code: give subagents that search, fetch or do mechanical work `model: sonnet`. Let a subagent inherit the session model only when the work needs judgment, such as review or design.
 - Estimate effort and timelines for AI execution, not human execution. Work that would take a human team weeks takes hours or days here. Never write plans in human-team units ("this week", "next sprint", "Effort M"); sequence by dependency and say what can start now.
 
+## UI work
+Slop is stopped by a loop and a gate, not by another taste skill. Research behind these rules: `~/Notes/reports/UI skills and anti slop tips.md`.
+
+Know the tells and avoid them:
+- The old defaults: Inter, purple or indigo gradients, gradient text, a centred hero over three feature cards, rounded cards with soft shadows, emoji icons.
+- The "fixes" that became defaults too: cream with serif and terracotta, near-black with one acid accent, broadsheet hairlines with zero radius. Do not swap one default for another.
+- Template chrome: ALL-CAPS eyebrow labels, pulsing status pills, nested cards, a thick accent bar down one side of a rounded box, "→" links, marketing filler.
+
+Pick skills by the task, so they do not pull against each other:
+- Existing screens: keep the project's tokens and components. Load `better-ui` (surfaces, icons) and the `better-*` skill for the area you touch: `better-typography`, `better-layout`, `better-colors`, `better-accessibility`. For interaction and motion load `better-motion` or `emil-design-eng`. For janky animation load `animation-performance`.
+- New pages with no tokens yet: load `frontend-design`. Before code, pin the subject, the audience and the page's job, then write a token plan (4 to 6 colours, type roles, layout, one signature element) and check it against the brief. Never load `frontend-design` on an existing screen: it pushes "distinctive" against the project's design.
+- Build section by section and look at each one. Do not one-shot a whole page.
+- Define vague words before acting on them: "bolder" or "cleaner" must become a concrete change.
+
+Visual check before you call UI work done. It is required:
+1. Open the page with `dia-cdp` at 1440 px and 390 px wide. Screenshot both.
+2. Compare each screenshot with the reference: the Figma frame, the screen it must match, or the token plan. List the differences, fix them, screenshot again.
+3. Run `DO_NOT_TRACK=1 npx impeccable@4.13.1 detect <changed files or dir>` (exit 2 means findings). Fix each finding or say why it stays. Source scans run pattern rules only; for contrast and tiny text, run it on the page URL too.
+4. Run `userinterface-wiki` on the changed files as the last file:line audit.
+5. Motion: screenshots cannot show timing. Record it or ask Suraj to look. `/review-animations` reviews motion code.
+Put the screenshot paths and the detector result in your report. No screenshot means not done.
+
+After a session with design corrections, offer `/learn-taste` to turn them into rules in the repo's `DESIGN.md`.
+
+New UI skills: prefer deterministic checks (detectors, lint rules, registries) over more taste prompts. Star counts and author self-endorsement are not evidence. Read a skill's files before you install it, and add it to `~/config/agents/skills.txt`.
+
 ## Artifacts
 - Every artifact defaults to light mode. Pin the colour scheme to light, paint the page background explicitly, and do not add dark-theme token blocks unless asked.
 

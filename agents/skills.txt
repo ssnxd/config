@@ -3,8 +3,17 @@
 
 github/gh-stack                               gh-stack
 vercel-labs/skills                            find-skills
+raphaelsalaja/userinterface-wiki              userinterface-wiki
 jakubkrehel/skills                            better-ui
+jakubkrehel/skills                            better-typography
+jakubkrehel/skills                            better-accessibility
+jakubkrehel/skills                            better-layout
+jakubkrehel/skills                            better-colors
+jakubkrehel/skills                            better-motion
 emilkowalski/skills                           emil-design-eng
+emilkowalski/skills                           review-animations
+emilkowalski/skills                           animation-performance
+emilkowalski/skills                           learn-taste
 
 cloudflare/skills                             agents-sdk
 cloudflare/skills                             cloudflare

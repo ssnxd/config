@@ -28,3 +28,35 @@ rex.bind("cmd+,", "session.rename")
 -- these keys; panes move with Cmd+hjkl above.
 rex.bind("cmd+[BracketLeft]", "session.previous")
 rex.bind("cmd+[BracketRight]", "session.next")
+
+-- Cmd+N asks for the session's name before it creates the session. Esc
+-- creates nothing; an empty name lets Rex choose one. The built-in
+-- "New Session" (session.new) stays in the command palette.
+rex.action{
+  name  = "new_named_session",
+  title = "New Named Session…",
+  args  = { name = "string?" },
+  run   = function(ctx, args)
+    local name = args.name or rex.ui.input{
+      title       = "New session",
+      placeholder = "Session name",
+      confirm     = "Create session",
+    }
+    if name == nil then return end
+
+    local s, err = rex.call("session.create", {
+      label = name ~= "" and name or nil,
+      initial_windows = {
+        { layout = rex.layout.block{ flavor = "com.superlogical.terminal.shell" } },
+      },
+    })
+    if err ~= nil then error(err, 0) end
+
+    -- Show the new session. There is no client to ask when the action runs
+    -- from the CLI without -C, so a failure here is not an error.
+    pcall(rex.client.queue, "session.select", { session_id = s.session_id })
+    return { session_id = s.session_id }
+  end,
+}
+
+rex.bind("cmd+n", "new_named_session")

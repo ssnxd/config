@@ -4,6 +4,13 @@
 - Do not delete or modify anything you were not asked to touch. If the task seems to need it, stop and ask first.
 - Never create a PR, push, or deploy without asking first.
 
+## Private and shared
+- Private: my notes, logs, status, requests, memory and private `CLAUDE.md` files (`~/Notes`, `~/.claude`, and project files kept outside the git repo). Shared: any repo other people work in, and anything other people read (PRs, issues, Slack, canvases, shared docs).
+- Private content never goes into anything shared. This covers note and log text, status, and private paths.
+- Personal workflow commands and skills (`/wrap`, `/daily`, memory, session logs) write only to private places. They never create or edit a file in a shared repo.
+- Change files in a shared repo only as part of the feature or fix asked for in that session.
+- A `CLAUDE.md` holds rules and current state only. Do not append session logs or history to it. History goes in a log or note file.
+
 ## Verification
 - Never claim a fix works without running it. Show the command output as evidence.
 - Test end to end, not by reasoning about the code: locally before you apply a fix, to confirm it does not break existing flows; then, after a merge, against the deployed environment once the deploy logs show it is live. A merge is not the end.

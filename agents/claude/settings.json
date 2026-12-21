@@ -23,6 +23,16 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/config/agents/claude/hooks/ui-craft-gate.py guard",
+            "timeout": 5
+          }
+        ]
       }
     ],
     "SessionStart": [
@@ -31,6 +41,27 @@
           {
             "type": "command",
             "command": "/bin/sh -c 'rex __internal session-start --agent claude --feature-session-naming=false 2>/dev/null || true'",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/config/agents/claude/hooks/ui-craft-gate.py session",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "$HOME/config/agents/claude/hooks/ui-craft-gate.py",
             "timeout": 5
           }
         ]

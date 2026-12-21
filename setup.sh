@@ -311,6 +311,13 @@ setup_agents() {
     create_symlink "$SCRIPT_DIR/agents/AGENTS.md" "$HOME/.claude/CLAUDE.md"
     create_symlink "$SCRIPT_DIR/agents/AGENTS.md" "$HOME/.codex/AGENTS.md"
 
+    # Skills written in this repo (agents/skills/<name>/SKILL.md).
+    local skill_dir
+    for skill_dir in "$SCRIPT_DIR"/agents/skills/*/; do
+        [[ -f "$skill_dir/SKILL.md" ]] || continue
+        create_symlink "${skill_dir%/}" "$HOME/.claude/skills/$(basename "$skill_dir")"
+    done
+
     merge_claude_settings
     install_claude_plugins
     install_agent_skills

@@ -3,8 +3,9 @@
 
 github/gh-stack                               gh-stack
 vercel-labs/skills                            find-skills
-raphaelsalaja/userinterface-wiki              userinterface-wiki
+vercel-labs/agent-skills                      web-design-guidelines
 jakubkrehel/skills                            better-ui
+jakubkrehel/skills                            better-writing
 jakubkrehel/skills                            better-typography
 jakubkrehel/skills                            better-accessibility
 jakubkrehel/skills                            better-layout

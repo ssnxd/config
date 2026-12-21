@@ -76,7 +76,7 @@ Slop is stopped by a loop and a gate, not by another taste skill. Research behin
 
 All UI work starts with the `ui-craft` skill, and is done only when its done gate passes. UI work is anything a person looks at: frontend screens and components, artifacts, HTML pages and reports, emails, PDFs, slide decks, charts and Remotion videos. A one-line CSS or copy tweak counts. `ui-craft` holds the skill order, the tells to avoid, the notes for each output type and the gate. Do not repeat its rules here; change them in `~/config/agents/skills/ui-craft/SKILL.md`.
 
-A `UserPromptSubmit` hook (`ui-craft-gate.py`) asks you to say whether a prompt is UI work. When it does, answer it and load `ui-craft` before any other step.
+A `UserPromptSubmit` hook (`ui-craft-gate.py`) asks you to say whether a prompt is UI work. When it does, answer it and load `ui-craft` before any other step. The same hook blocks edits to UI files (html, css, jsx, tsx, vue, svelte) until `ui-craft` and its never-skipped skills have loaded in the session. When it blocks, load the skills it names, then retry.
 
 New UI skills: prefer deterministic checks (detectors, lint rules, registries) over more taste prompts. Star counts and author self-endorsement are not evidence. Read a skill's files before you install it, and add it to `~/config/agents/skills.txt`.
 

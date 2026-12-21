@@ -102,6 +102,7 @@ New UI skills: prefer deterministic checks (detectors, lint rules, registries) o
 
 ## Writing style
 - No em dashes, no filler phrases, no padded or overly formal prose.
+- Writing tasks (message drafts, docs, release notes, posts, PR text): run the `humanizer` skill on the draft before you show it.
 
 ## Slack messages
 - Keep them SHORT. Always as small as possible. A long message does not get read, so length costs you the message. Aim for a few lines: the ask, the link, and the one or two things the reader must know before they act. Put the detail in the PR, doc or canvas and link it.
